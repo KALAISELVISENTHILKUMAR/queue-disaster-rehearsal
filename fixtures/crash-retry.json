@@ -1,0 +1,18 @@
+{
+  "max_attempts": 2,
+  "events": [
+    {"at":0,"op":"submit","key":"receipt","payload":{"report":"monthly","page":2}},
+    {"at":0,"op":"submit","key":"receipt","payload":{"page":2,"report":"monthly"}},
+    {"at":1,"op":"claim","key":"receipt","lease":3},
+    {"at":2,"op":"effect","key":"receipt","token":"receipt@1"},
+    {"at":2,"op":"submit","key":"broken","payload":{"report":"unsupported"}},
+    {"at":2,"op":"claim","key":"broken","lease":3},
+    {"at":3,"op":"fail","key":"broken","token":"broken@1"},
+    {"at":4,"op":"ack","key":"receipt","token":"receipt@1"},
+    {"at":4,"op":"claim","key":"receipt","lease":4},
+    {"at":5,"op":"effect","key":"receipt","token":"receipt@2"},
+    {"at":5,"op":"ack","key":"receipt","token":"receipt@2"},
+    {"at":5,"op":"claim","key":"broken","lease":1},
+    {"at":6,"op":"claim","key":"broken","lease":1}
+  ]
+}
