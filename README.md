@@ -56,3 +56,7 @@ keep the declaration and the emitted evidence together. The live pipe integratio
 as an anonymous network service.
 
 **Interview demo:** Explain why a job ending in dead letter blocks the stream and why recovery evidence cannot guarantee a real broker will behave the same way. Timing and disruptions are modeled events, not physical actions.
+
+## GitHub Actions fixture gate
+
+[Queue recovery fixture gate](../../actions/workflows/queue-validation.yml) runs on pushes to trusted `main` and can be run manually from that branch. See the run’s **Summary** for the expected pass, dead-letter block, and malformed-input rejection. Success means both CLI entry points returned the expected decisions and the unit/integration tests passed. No pull request, external scenario, secret, task broker, or production system is used. Reproduce with `python3 -B -m unittest discover -v` and `python3 -B ci_fixture_gate.py`.
